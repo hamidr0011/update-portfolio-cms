@@ -1,0 +1,9 @@
+process.env.NODE_ENV = process.env.NODE_ENV ?? "test";
+process.env.PORT = process.env.PORT ?? "4000";
+process.env.DATABASE_URL = process.env.DATABASE_URL ?? "postgresql://test:test@localhost:5432/test_db?schema=public";
+process.env.ADMIN_JWT_SECRET = process.env.ADMIN_JWT_SECRET ?? "test-super-secret-jwt-key-with-32-chars";
+process.env.JWT_EXPIRY = process.env.JWT_EXPIRY ?? "1h";
+process.env.REFRESH_TOKEN_EXPIRY = process.env.REFRESH_TOKEN_EXPIRY ?? "7d";
+process.env.FRONTEND_URL = process.env.FRONTEND_URL ?? "http://localhost:3000";
+process.env.FRONTEND_URL_PROD = process.env.FRONTEND_URL_PROD ?? "https://example.com";
+process.env.MAX_REQUEST_SIZE = process.env.MAX_REQUEST_SIZE ?? "10mb";

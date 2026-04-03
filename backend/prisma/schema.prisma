@@ -1,0 +1,130 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum PublishStatus {
+  draft
+  published
+}
+
+enum AuditAction {
+  CREATE
+  UPDATE
+  DELETE
+  LOGIN
+  PASSWORD_CHANGE
+}
+
+model Admin {
+  id            String      @id @default(uuid()) @db.Uuid
+  email         String      @unique @db.VarChar(255)
+  passwordHash  String      @map("password_hash") @db.VarChar(255)
+  name          String?     @db.VarChar(100)
+  createdAt     DateTime    @default(now()) @map("created_at")
+  updatedAt     DateTime    @updatedAt @map("updated_at")
+  lastLoginAt   DateTime?   @map("last_login_at")
+  projects      Project[]
+  blogPosts     BlogPost[]
+  auditLogs     AuditLog[]
+  homepageEdits HomepageSettings[]
+
+  @@index([email], map: "idx_admins_email")
+  @@map("admins")
+}
+
+model Project {
+  id               String        @id @default(uuid()) @db.Uuid
+  title            String        @db.VarChar(100)
+  slug             String        @unique @db.VarChar(150)
+  description      String        @db.VarChar(500)
+  fullDetails      String?       @map("full_details")
+  technologies     String[]      @default([])
+  featuredImageUrl String?       @map("featured_image_url")
+  projectLink      String?       @map("project_link")
+  liveDemoLink     String?       @map("live_demo_link")
+  githubLink       String?       @map("github_link")
+  status           PublishStatus @default(draft)
+  createdById      String?       @map("created_by") @db.Uuid
+  createdBy        Admin?        @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  createdAt        DateTime      @default(now()) @map("created_at")
+  updatedAt        DateTime      @updatedAt @map("updated_at")
+  publishedAt      DateTime?     @map("published_at")
+
+  @@index([slug], map: "idx_projects_slug")
+  @@index([status], map: "idx_projects_status")
+  @@index([publishedAt], map: "idx_projects_published_at")
+  @@map("projects")
+}
+
+model BlogPost {
+  id               String        @id @default(uuid()) @db.Uuid
+  title            String        @db.VarChar(120)
+  slug             String        @unique @db.VarChar(150)
+  excerpt          String?       @db.VarChar(200)
+  content          String
+  featuredImageUrl String?       @map("featured_image_url")
+  tags             String[]      @default([])
+  category         String?       @db.VarChar(50)
+  metaDescription  String?       @map("meta_description") @db.VarChar(160)
+  status           PublishStatus @default(draft)
+  authorId         String?       @map("author_id") @db.Uuid
+  author           Admin?        @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  createdAt        DateTime      @default(now()) @map("created_at")
+  updatedAt        DateTime      @updatedAt @map("updated_at")
+  publishedAt      DateTime?     @map("published_at")
+  viewCount        Int           @default(0) @map("view_count")
+
+  @@index([slug], map: "idx_blog_posts_slug")
+  @@index([status], map: "idx_blog_posts_status")
+  @@index([publishedAt], map: "idx_blog_posts_published_at")
+  @@index([category], map: "idx_blog_posts_category")
+  @@map("blog_posts")
+}
+
+model Contact {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String   @db.VarChar(100)
+  email     String   @db.VarChar(255)
+  subject   String?  @db.VarChar(200)
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([email], map: "idx_contacts_email")
+  @@index([createdAt], map: "idx_contacts_created_at")
+  @@index([read], map: "idx_contacts_read")
+  @@map("contacts")
+}
+
+model HomepageSettings {
+  id          String    @id @default(uuid()) @db.Uuid
+  singletonKey Int      @unique @default(1) @map("singleton_key")
+  description String?
+  updatedById String?   @map("updated_by") @db.Uuid
+  updatedBy   Admin?    @relation(fields: [updatedById], references: [id], onDelete: SetNull)
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  @@map("homepage_settings")
+}
+
+model AuditLog {
+  id         String      @id @default(uuid()) @db.Uuid
+  adminId    String?     @map("admin_id") @db.Uuid
+  admin      Admin?      @relation(fields: [adminId], references: [id], onDelete: SetNull)
+  action     AuditAction
+  entityType String?     @map("entity_type") @db.VarChar(50)
+  entityId   String?     @map("entity_id") @db.Uuid
+  changes    Json?
+  ipAddress  String?     @map("ip_address") @db.VarChar(45)
+  userAgent  String?     @map("user_agent")
+  createdAt  DateTime    @default(now()) @map("created_at")
+
+  @@index([adminId], map: "idx_audit_logs_admin_id")
+  @@index([createdAt], map: "idx_audit_logs_created_at")
+  @@map("audit_logs")
+}
