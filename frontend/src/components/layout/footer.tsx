@@ -5,7 +5,7 @@ const year = new Date().getFullYear();
 
 export function Footer() {
   return (
-    <footer className="border-t border-[var(--color-border)] bg-[var(--color-bg-solid)] text-[var(--color-text-inverse)]">
+    <footer className="mx-2 mb-2 rounded-[32px] border border-[var(--color-border)] bg-[var(--color-bg-solid)] text-[var(--color-text-inverse)]">
       <div className="mx-auto flex w-full max-w-6xl flex-col items-start justify-between gap-5 px-4 py-8 md:flex-row md:items-center md:px-8">
         <p className="text-sm">{`© ${year} Hamid Rahimi. All rights reserved.`}</p>
 

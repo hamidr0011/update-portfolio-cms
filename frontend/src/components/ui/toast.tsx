@@ -25,7 +25,7 @@ export function ToastViewport() {
             if (!open) dismissToast(toast.id);
           }}
           className={cn(
-            "mb-3 w-[320px] border-l-4 bg-[var(--color-surface)] p-4 text-[var(--color-text)] shadow-lg",
+            "mb-3 w-[320px] rounded-[24px] border-l-4 border border-[var(--color-border)] bg-[var(--color-surface)] p-4 text-[var(--color-text)] shadow-lg",
             toneMap[toast.kind],
           )}
         >

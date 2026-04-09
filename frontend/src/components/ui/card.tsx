@@ -17,7 +17,7 @@ export function Card({
       whileHover={prefersReducedMotion ? undefined : { y: -4, scale: 1.01 }}
       transition={{ type: "spring", stiffness: 260, damping: 20 }}
       className={cn(
-        "border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[0_8px_30px_rgba(0,0,0,0.08)]",
+        "rounded-[40px] border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[0_8px_30px_rgba(0,0,0,0.12)]",
         className,
       )}
     >

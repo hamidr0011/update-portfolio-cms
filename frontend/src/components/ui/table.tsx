@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 
 export function Table({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className="overflow-x-auto border border-[var(--color-border)] bg-[var(--color-surface)]">
+    <div className="overflow-x-auto rounded-[32px] border border-[var(--color-border)] bg-[var(--color-surface)]">
       <table className={cn("min-w-full border-collapse text-sm", className)}>{children}</table>
     </div>
   );

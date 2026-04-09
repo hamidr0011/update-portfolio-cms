@@ -29,7 +29,7 @@ export function HeroCube() {
         ].map((face, index) => (
           <div
             key={index}
-            className={`absolute inset-10 border border-[var(--color-primary-400)]/40 bg-[linear-gradient(160deg,rgba(13,148,136,0.22),rgba(59,130,246,0.16))] shadow-[inset_0_0_40px_rgba(13,148,136,0.18)] ${face}`}
+                className={`absolute inset-10 border border-[var(--color-primary-400)]/20 bg-[linear-gradient(160deg,rgba(9,20,19,0.94),rgba(9,20,19,0.86),rgba(40,90,72,0.16))] shadow-[inset_0_0_44px_rgba(9,20,19,0.62)] ${face}`}
           />
         ))}
       </motion.div>

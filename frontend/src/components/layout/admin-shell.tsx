@@ -18,7 +18,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen bg-[var(--color-bg)]">
       <AdminSidebar />
       <div className="lg:pl-64">
-        <header className="sticky top-0 z-30 border-b border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 lg:hidden">
+        <header className="sticky top-0 z-30 mx-3 mt-2 rounded-[28px] border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 lg:hidden">
           <Button variant="secondary" onClick={toggle} aria-label="Toggle admin sidebar">
             <Bars3Icon className="h-5 w-5" />
             Menu
