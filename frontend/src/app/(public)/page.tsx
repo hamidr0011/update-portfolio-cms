@@ -91,7 +91,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="grid gap-6 border border-[var(--color-border)] bg-[var(--color-surface)] p-8 md:grid-cols-2">
+      <section className="grid gap-6 rounded-[40px] border border-[var(--color-border)] bg-[var(--color-surface)] p-8 md:grid-cols-2">
         <div>
           <SectionTitle eyebrow="About" title="Human-Centered Engineering" />
           <p className="text-[var(--color-muted)]">{settings.aboutText}</p>
@@ -106,7 +106,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="border border-[var(--color-border)] bg-[linear-gradient(120deg,rgba(13,148,136,0.1),rgba(37,99,235,0.09))] p-8">
+      <section className="rounded-[40px] border border-[var(--color-border)] bg-[#091413] p-8">
         <h2 className="text-3xl font-semibold tracking-tight">Let&apos;s Work Together</h2>
         <p className="mt-3 max-w-2xl text-[var(--color-muted)]">{settings.contactPitch}</p>
         <div className="mt-6">

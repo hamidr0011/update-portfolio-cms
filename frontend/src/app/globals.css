@@ -1,24 +1,26 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0f172a;
-  --foreground: #f8fafc;
-  --color-bg: #0f172a;
-  --color-bg-solid: #0b1120;
-  --color-surface: #111827;
-  --color-surface-2: #1f2937;
-  --color-surface-3: #334155;
-  --color-border: rgba(148, 163, 184, 0.18);
-  --color-text: #f8fafc;
-  --color-text-inverse: #e2e8f0;
-  --color-muted: #94a3b8;
-  --color-primary: #38bdf8;
-  --color-primary-400: #38bdf8;
-  --color-primary-600: #0284c7;
+  --background: #000000;
+  --foreground: #eaf7ff;
+  --color-bg: #000000;
+  --color-bg-solid: #000000;
+  --color-surface: #000000;
+  --color-surface-2: #0a1f33;
+  --color-surface-3: #0f2f4d;
+  --color-border: rgba(234, 247, 255, 0.18);
+  --color-text: #eaf7ff;
+  --color-text-inverse: #eaf7ff;
+  --color-muted: rgba(234, 247, 255, 0.72);
+  --color-primary: #3da9fc;
+  --color-primary-400: #eaf7ff;
+  --color-primary-600: #0a1f33;
   --color-success: #10b981;
   --color-warning: #f59e0b;
   --color-error: #ef4444;
-  --color-focus: #f8fafc;
+  --color-focus: #b0e4cc;
+  --font-heading: "PP Neue Montreal", var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  --font-body: var(--font-manrope), var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
 @theme inline {
@@ -28,10 +30,10 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0f172a;
-    --foreground: #f8fafc;
+  @media (prefers-color-scheme: dark) {
+    :root {
+    --background: #000000;
+    --foreground: #eaf7ff;
   }
 }
 
@@ -41,11 +43,25 @@
 
 html {
   scroll-behavior: smooth;
+  background: #000000 !important;
+  background-color: #000000 !important;
 }
 
 body {
-  background: var(--background);
+  background: #000000 !important;
+  background-color: #000000 !important;
+  background-image: none !important;
   color: var(--foreground);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
   margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.heading-font {
+  font-family: var(--font-heading);
 }

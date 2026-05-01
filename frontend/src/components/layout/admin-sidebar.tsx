@@ -28,7 +28,7 @@ export function AdminSidebar() {
   return (
     <aside
       className={cn(
-        "fixed inset-y-0 left-0 z-40 w-64 border-r border-[var(--color-border)] bg-[var(--color-bg-solid)] p-4 text-[var(--color-text-inverse)] transition-transform lg:translate-x-0",
+        "fixed inset-y-0 left-0 z-40 w-64 rounded-r-[36px] border border-[var(--color-border)] bg-[var(--color-bg-solid)] p-4 text-[var(--color-text-inverse)] shadow-xl transition-transform lg:translate-x-0",
         adminSidebarOpen ? "translate-x-0" : "-translate-x-full",
       )}
     >
@@ -44,7 +44,7 @@ export function AdminSidebar() {
               key={item.href}
               href={item.href}
               className={cn(
-                "block border-l-2 border-transparent px-3 py-2 text-sm",
+                "block rounded-full border border-transparent px-4 py-2 text-sm",
                 active && "border-[var(--color-primary)] bg-[var(--color-surface-3)]",
               )}
               onClick={close}
@@ -58,7 +58,7 @@ export function AdminSidebar() {
 
       <button
         type="button"
-        className="absolute bottom-4 left-4 text-sm text-[var(--color-muted)]"
+        className="absolute bottom-4 left-4 rounded-full border border-[var(--color-border)] px-3 py-1 text-sm text-[var(--color-muted)]"
         onClick={logout}
       >
         Logout

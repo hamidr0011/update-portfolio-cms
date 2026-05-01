@@ -33,7 +33,7 @@ export function ConfirmDialog({
         aria-modal="true"
         aria-labelledby="confirm-dialog-title"
         aria-describedby="confirm-dialog-description"
-        className="w-full max-w-md border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-2xl"
+        className="w-full max-w-md rounded-[32px] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-2xl"
         onClick={(event) => event.stopPropagation()}
       >
         <h2 id="confirm-dialog-title" className="text-xl font-semibold text-[var(--color-text)]">

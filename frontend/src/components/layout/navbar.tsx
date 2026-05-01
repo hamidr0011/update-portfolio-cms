@@ -18,13 +18,13 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--color-border)] bg-[color:var(--color-bg-solid)]/95 backdrop-blur">
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-3 md:px-8">
-        <Link href="/" className="text-lg font-semibold tracking-tight text-white">
+    <header className="sticky top-0 z-40 mx-auto mt-4 w-full max-w-6xl rounded-[32px] border border-[var(--color-border)] bg-[color:var(--color-bg-solid)]">
+      <div className="grid w-full grid-cols-[auto_1fr] items-center px-6 py-3">
+        <Link href="/" className="justify-self-start text-lg font-semibold tracking-tight text-white">
           Hamid.dev
         </Link>
 
-        <nav className="hidden items-center gap-6 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-6 justify-self-end md:flex" aria-label="Primary">
           {links.map((link) => {
             const active = pathname === link.href;
             return (
@@ -32,8 +32,8 @@ export function Navbar() {
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  "border-b-2 border-transparent pb-1 text-sm text-[var(--color-text-inverse)] transition",
-                  active && "border-[var(--color-primary)] text-white",
+                  "rounded-full border border-transparent px-4 py-2 text-sm text-[var(--color-text-inverse)] transition",
+                  active && "border-[var(--color-primary)] bg-[var(--color-surface-3)] text-[var(--color-text-inverse)]",
                 )}
                 aria-current={active ? "page" : undefined}
               >
@@ -45,7 +45,7 @@ export function Navbar() {
 
         <Button
           variant="ghost"
-          className="text-[var(--color-text-inverse)] md:hidden"
+          className="justify-self-end rounded-full border border-[var(--color-border)] text-[var(--color-text-inverse)] md:hidden"
           onClick={() => setOpen((prev) => !prev)}
           aria-expanded={open}
           aria-controls="mobile-nav"
@@ -58,7 +58,7 @@ export function Navbar() {
       {open ? (
         <nav
           id="mobile-nav"
-          className="border-t border-[var(--color-border)] bg-[var(--color-bg-solid)] px-4 py-3 md:hidden"
+          className="mx-4 mb-4 rounded-[28px] border border-[var(--color-border)] bg-[var(--color-bg-solid)] px-4 py-3 md:hidden"
           aria-label="Mobile"
         >
           <ul className="space-y-2">
@@ -69,8 +69,8 @@ export function Navbar() {
                   <Link
                     href={link.href}
                     className={cn(
-                      "block px-2 py-2 text-sm text-[var(--color-text-inverse)]",
-                      active && "bg-[var(--color-surface-3)] text-white",
+                      "block rounded-full px-4 py-2 text-sm text-[var(--color-text-inverse)]",
+                      active && "bg-[var(--color-surface-3)] text-[var(--color-text-inverse)]",
                     )}
                     onClick={() => setOpen(false)}
                     aria-current={active ? "page" : undefined}
